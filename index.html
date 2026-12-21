@@ -83,6 +83,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    touch-action: pan-y;
   }
   .content { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   @media (min-width: 900px) {
@@ -177,6 +178,10 @@
 
   /* ---------- views ---------- */
   .view { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @keyframes viewFromRight { from { opacity: .35; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes viewFromLeft { from { opacity: .35; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+  .view.slide-next { animation: viewFromRight .18s ease-out; }
+  .view.slide-prev { animation: viewFromLeft .18s ease-out; }
   .view-hint { font-size: 13px; color: var(--quiet); padding: 0 4px; }
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
@@ -1508,6 +1513,12 @@
     var dt = new Date(p.y, p.m - 1 + delta, 1);
     setMonth(dt.getFullYear() + '-' + pad2(dt.getMonth() + 1));
     renderAll();
+    var activeView = $(VIEW_IDS[state.tab]);
+    if (activeView) {
+      activeView.classList.remove('slide-next', 'slide-prev');
+      void activeView.offsetWidth;
+      activeView.classList.add(delta > 0 ? 'slide-next' : 'slide-prev');
+    }
   }
   function setTab(tab) {
     if (TABS.indexOf(tab) < 0) return;
@@ -2064,6 +2075,71 @@
     closeOverlay('monthOverlay');
     renderAll();
   });
+
+  /* horizontal swipe on the main view to switch months (left = next, right = prev) */
+  (function setupMonthSwipe() {
+    var appEl = document.querySelector('.app');
+    if (!appEl) return;
+    var SWIPE_MIN_X = 55;
+    var SWIPE_RATIO = 1.4;
+    var SWIPE_MAX_MS = 800;
+    var tracking = false;
+    var startX = 0, startY = 0, startT = 0;
+
+    function overlayOpen() {
+      if (document.body.classList.contains('sheet-lock')) return true;
+      return !!document.querySelector('.overlay:not([hidden])');
+    }
+
+    function isIgnoredTarget(target) {
+      if (!target || typeof target.closest !== 'function') return true;
+      if (target.closest('input, textarea, select, button, [contenteditable="true"], [data-no-swipe]')) return true;
+      var n = target;
+      while (n && n !== document.body && n !== document.documentElement) {
+        if (n.classList && n.classList.contains('overlay')) return true;
+        var ox = '';
+        try { ox = window.getComputedStyle(n).overflowX; } catch (err) {}
+        if ((ox === 'auto' || ox === 'scroll') && n.scrollWidth > n.clientWidth + 1) return true;
+        n = n.parentElement;
+      }
+      return false;
+    }
+
+    appEl.addEventListener('touchstart', function (e) {
+      tracking = false;
+      if (e.touches.length !== 1) return;
+      if (overlayOpen()) return;
+      if (isIgnoredTarget(e.target)) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      startT = Date.now();
+      tracking = true;
+    }, { passive: true });
+
+    appEl.addEventListener('touchmove', function (e) {
+      if (!tracking) return;
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var dx = e.touches[0].clientX - startX;
+      var dy = e.touches[0].clientY - startY;
+      if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx) * SWIPE_RATIO) tracking = false;
+    }, { passive: true });
+
+    appEl.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      if (overlayOpen()) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      var dt = Date.now() - startT;
+      if (dt < 30 || dt > SWIPE_MAX_MS) return;
+      if (Math.abs(dx) <= SWIPE_MIN_X) return;
+      if (Math.abs(dx) <= Math.abs(dy) * SWIPE_RATIO) return;
+      shiftMonth(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    appEl.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+  })();
 
   /* close buttons & scrims */
   document.querySelectorAll('[data-close]').forEach(function (b) {
