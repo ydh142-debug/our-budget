@@ -867,6 +867,14 @@
   function sSet(key, val) {
     try { sessionStorage.setItem(key, String(val)); } catch (e) {}
   }
+  /* 마지막으로 사용한 이름(동현/수진)은 기기·브라우저별로 오래 기억해야 하므로 localStorage에 둔다 */
+  var LAST_WHO_KEY = 'our-budget-last-who';
+  function lGet(key, fb) {
+    try { var v = localStorage.getItem(key); return v === null ? fb : v; } catch (e) { return fb; }
+  }
+  function lSet(key, val) {
+    try { localStorage.setItem(key, String(val)); } catch (e) {}
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -1085,8 +1093,8 @@
       else if (t.type === 'saving') saving += t.amount;
       else expense += t.amount;
     }
-    /* 잔액은 수입 - 지출 (저축은 잔액에서 빼지 않고 따로 합계만 표시) */
-    var balance = income - expense;
+    /* 잔액 = 수입 - 지출 - 저축 (저축한 돈은 잔액에서 상계) */
+    var balance = income - expense - saving;
     $('heroBalance').textContent = (balance < 0 ? '-' : '') + fmtNum(Math.abs(balance));
     $('heroIncome').textContent = fmtWon(income);
     $('heroExpense').textContent = fmtWon(expense);
@@ -1720,7 +1728,7 @@
   function openTxSheet(tx, opts) {
     opts = opts || {};
     txEdit = tx || null;
-    var lastWho = sGet('ui_last_who', 'dong');
+    var lastWho = lGet(LAST_WHO_KEY, 'dong');
     var who = tx ? tx.who : (lastWho === 'su' ? 'su' : 'dong');
     var type = tx ? normType(tx.type) : 'expense';
     var date;
@@ -1830,7 +1838,7 @@
       payload.fixedId = rec.fixedId;
       payload.fixedMonth = rec.fixedMonth || '';
     }
-    sSet('ui_last_who', rec.who);
+    if (!isEdit) lSet(LAST_WHO_KEY, rec.who);
     var m = rec.date.slice(0, 7);
     if (m !== state.month) setMonth(m);
     if (state.tab === 'cal' && rec.date.indexOf(state.month + '-') === 0) {
@@ -1910,7 +1918,7 @@
 
   function openFixedSheet(f) {
     fixedEdit = f || null;
-    var lastWho = sGet('ui_last_who', 'dong');
+    var lastWho = lGet(LAST_WHO_KEY, 'dong');
     if (f) {
       var ftype = normType(f.type);
       fxDraft = {
@@ -2012,7 +2020,7 @@
       who: fxDraft.who
     });
     rec.createdAt = rec.createdAt || Date.now();
-    sSet('ui_last_who', rec.who);
+    if (!isEdit) lSet(LAST_WHO_KEY, rec.who);
     closeOverlay('fixedOverlay');
     COL_FIXED.doc(id).set({
       type: rec.type,
