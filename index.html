@@ -25,6 +25,8 @@
     --key: #000000;
     --on-key: #FFFFFF;
     --income: #2563EB;
+    --saving: #047857;
+    --saving-hero: #4ADE80;
     --danger: #DC2626;
     --danger-solid: #DC2626;
     --warn: #B45309;
@@ -45,6 +47,7 @@
       --key: #F4F5F7;
       --on-key: #111214;
       --income: #7CA8FF;
+      --saving: #4ADE80;
       --danger: #FF8A8A;
       --warn: #F5B95B;
       --ok: #6EDB9A;
@@ -135,10 +138,11 @@
     letter-spacing: -0.02em; line-height: 1.1;
   }
   .hero-unit { font-size: .55em; font-weight: 600; color: rgb(255 255 255 / .72); margin-left: 3px; }
-  .hero-io { display: flex; gap: 28px; }
-  .io-item { display: flex; flex-direction: column; gap: 1px; }
+  .hero-io { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .io-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .io-label { font-size: 12px; color: rgb(255 255 255 / .72); }
-  .io-val { font-size: 15px; font-weight: 600; }
+  .io-val { font-size: clamp(13px, 4vw, 15px); font-weight: 600; white-space: nowrap; letter-spacing: -0.01em; }
+  .io-item.saving .io-val { color: var(--saving-hero); }
   .budget-block {
     width: 100%; text-align: left; color: #FFFFFF;
     background: rgb(255 255 255 / .12);
@@ -198,9 +202,10 @@
   .filter-chip { background: var(--card); color: var(--quiet); }
   .filter-chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
 
-  .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 2px 4px 0; }
-  .day-title { font-size: 14px; font-weight: 700; }
-  .day-total { font-size: 12.5px; color: var(--quiet); font-weight: 500; white-space: nowrap; }
+  .day-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; padding: 2px 4px 0; }
+  .day-title { font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .day-total { font-size: 12.5px; color: var(--quiet); font-weight: 500; text-align: right; flex: 1 1 auto; min-width: 0; }
+  .day-total .sav { color: var(--saving); font-weight: 600; }
   .list-card { background: var(--card); border-radius: 20px; overflow: hidden; }
   .tx-row {
     width: 100%; display: flex; align-items: center; gap: 10px;
@@ -214,6 +219,7 @@
   .tx-sub { font-size: 12.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tx-amt { font-size: 15px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
   .tx-amt.income { color: var(--income); }
+  .tx-amt.saving { color: var(--saving); }
 
   .empty-card {
     background: var(--card); border-radius: 20px; padding: 28px 20px;
@@ -244,6 +250,7 @@
   .cal-cell.sat .cal-num { color: var(--income); }
   .cal-amt { font-size: 10px; font-weight: 500; color: var(--quiet); line-height: 1.3; white-space: nowrap; letter-spacing: -0.02em; }
   .cal-amt.inc { color: var(--income); }
+  .cal-amt.sav { color: var(--saving); }
   .cal-cell.selected { background: var(--key); color: var(--on-key); }
   .cal-cell.selected.today { box-shadow: none; }
   .cal-cell.selected .cal-num { color: var(--on-key); }
@@ -302,6 +309,7 @@
   .stat-big-label { font-weight: 600; }
   .stat-sub { font-size: 12.5px; color: var(--quiet); }
   .danger-text { color: var(--danger); }
+  .saving-text { color: var(--saving); }
   .bar-track { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; background: var(--key); }
   .bar-fill.danger { background: var(--danger); }
@@ -321,6 +329,14 @@
   .fx-row:active { background: var(--fill); }
   .fx-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
   .fx-amt { font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .fx-amt.income { color: var(--income); }
+  .fx-amt.saving { color: var(--saving); }
+  .fx-sum-card { display: flex; flex-direction: column; gap: 10px; }
+  .fx-sum-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; }
+  .fx-sum-label { display: inline-flex; align-items: center; gap: 7px; color: var(--quiet); font-weight: 600; }
+  .fx-sum-val { font-weight: 700; }
+  .fx-sum-val.income { color: var(--income); }
+  .fx-sum-val.saving { color: var(--saving); }
   .fx-badge { font-size: 11.5px; color: var(--quiet); display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
   .fx-badge.done { color: var(--ok); }
   .fx-badge .glyph { width: 13px; height: 13px; }
@@ -506,6 +522,7 @@
     <div class="hero-io">
       <div class="io-item"><span class="io-label">수입</span><span class="io-val" id="heroIncome">0원</span></div>
       <div class="io-item"><span class="io-label">지출</span><span class="io-val" id="heroExpense">0원</span></div>
+      <div class="io-item saving"><span class="io-label">저축</span><span class="io-val" id="heroSaving">0원</span></div>
     </div>
     <button class="budget-block" id="budgetBlock" type="button"></button>
   </section>
@@ -545,9 +562,10 @@
       </button>
     </div>
 
-    <div class="seg" id="txTypeSeg" role="group" aria-label="지출 또는 수입">
+    <div class="seg" id="txTypeSeg" role="group" aria-label="지출, 수입 또는 저축">
       <button type="button" data-type="expense" aria-pressed="true">지출</button>
       <button type="button" data-type="income" aria-pressed="false">수입</button>
+      <button type="button" data-type="saving" aria-pressed="false">저축</button>
     </div>
 
     <div class="field-gap">
@@ -653,6 +671,11 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
+    <div class="seg" id="fxTypeSeg" role="group" aria-label="지출, 수입 또는 저축">
+      <button type="button" data-type="expense" aria-pressed="true">지출</button>
+      <button type="button" data-type="income" aria-pressed="false">수입</button>
+      <button type="button" data-type="saving" aria-pressed="false">저축</button>
+    </div>
     <div class="field-gap">
       <label class="field">
         <span class="field-label">항목 이름</span>
@@ -756,6 +779,15 @@
     { name: '부수입', color: '#16A34A' },
     { name: '기타', color: '#94A3B8' }
   ];
+  var SAVING_CATS = [
+    { name: '적금', color: '#059669' },
+    { name: '예금', color: '#0D9488' },
+    { name: '청약', color: '#0E7490' },
+    { name: '투자·주식', color: '#16A34A' },
+    { name: '비상금', color: '#65A30D' },
+    { name: '기타', color: '#94A3B8' }
+  ];
+  var TYPE_KO = { expense: '지출', income: '수입', saving: '저축' };
   var TABS = ['list', 'cal', 'stats', 'fixed'];
   var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var FALLBACK_COLOR = '#94A3B8';
@@ -805,7 +837,12 @@
     return p.m + '월 ' + p.d + '일 (' + WEEK_KO[p.w] + ')';
   }
   function whoLabel(who) { return who === 'su' ? '수진' : '동현'; }
-  function catsFor(type) { return type === 'income' ? INCOME_CATS : EXPENSE_CATS; }
+  function normType(type) { return type === 'income' || type === 'saving' ? type : 'expense'; }
+  function catsFor(type) {
+    if (type === 'income') return INCOME_CATS;
+    if (type === 'saving') return SAVING_CATS;
+    return EXPENSE_CATS;
+  }
   function findCat(type, name) {
     var list = catsFor(type);
     for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
@@ -864,7 +901,7 @@
     tab: TABS.indexOf(storedTab) >= 0 ? storedTab : 'list',
     month: /^\d{4}-(0[1-9]|1[0-2])$/.test(storedMonth) ? storedMonth : defaultMonth(),
     filterWho: ['all', 'dong', 'su'].indexOf(storedWho) >= 0 ? storedWho : 'all',
-    filterType: ['all', 'expense', 'income'].indexOf(storedType) >= 0 ? storedType : 'all',
+    filterType: ['all', 'expense', 'income', 'saving'].indexOf(storedType) >= 0 ? storedType : 'all',
     calDate: ''
   };
   var storedCal = sGet('ui_cal_date', '');
@@ -926,7 +963,7 @@
       if (typeof d.date === 'string' && typeof d.amount === 'number') {
         txs.push({
           id: doc.id,
-          type: d.type === 'income' ? 'income' : 'expense',
+          type: normType(d.type),
           who: d.who === 'su' ? 'su' : 'dong',
           date: d.date,
           amount: d.amount,
@@ -950,6 +987,7 @@
       if (d.name) {
         fixed.push({
           id: doc.id,
+          type: normType(d.type),
           name: d.name,
           amount: d.amount || 0,
           category: d.category || '기타',
@@ -1040,15 +1078,19 @@
   function renderHero() {
     $('monthLabelText').textContent = monthLabelKo(state.month);
     var txs = monthTxs(state.month);
-    var income = 0, expense = 0;
+    var income = 0, expense = 0, saving = 0;
     for (var i = 0; i < txs.length; i++) {
       var t = txs[i];
-      if (t.type === 'income') income += t.amount; else expense += t.amount;
+      if (t.type === 'income') income += t.amount;
+      else if (t.type === 'saving') saving += t.amount;
+      else expense += t.amount;
     }
+    /* 잔액은 수입 - 지출 (저축은 잔액에서 빼지 않고 따로 합계만 표시) */
     var balance = income - expense;
     $('heroBalance').textContent = (balance < 0 ? '-' : '') + fmtNum(Math.abs(balance));
     $('heroIncome').textContent = fmtWon(income);
     $('heroExpense').textContent = fmtWon(expense);
+    $('heroSaving').textContent = fmtWon(saving);
     renderBudgetBlock(expense);
   }
 
@@ -1112,13 +1154,31 @@
     var main = el('span', 'tx-main');
     main.append(el('span', 'tx-title', t.category || '기타'));
     var bits = [];
+    if (t.type === 'saving') bits.push('저축');
     if (t.memo) bits.push(t.memo);
     bits.push(whoLabel(t.who));
     main.append(el('span', 'tx-sub', bits.join(' · ')));
-    var amt = el('span', 'tx-amt' + (t.type === 'income' ? ' income' : ''),
-      (t.type === 'income' ? '+' : '-') + fmtWon(t.amount));
+    var amtCls = 'tx-amt';
+    var amtText = '-' + fmtWon(t.amount);
+    if (t.type === 'income') { amtCls += ' income'; amtText = '+' + fmtWon(t.amount); }
+    else if (t.type === 'saving') { amtCls += ' saving'; amtText = fmtWon(t.amount); }
+    var amt = el('span', amtCls, amtText);
     row.append(dot, main, amt);
     return row;
+  }
+
+  function dayTotalNode(exp, inc, sav) {
+    var parts = [];
+    if (exp > 0) parts.push({ text: '지출 ' + fmtWon(exp), cls: '' });
+    if (inc > 0) parts.push({ text: '수입 ' + fmtWon(inc), cls: '' });
+    if (sav > 0) parts.push({ text: '저축 ' + fmtWon(sav), cls: 'sav' });
+    var s = el('span', 'day-total');
+    if (!parts.length) { s.textContent = '내역 없음'; return s; }
+    parts.forEach(function (p, i) {
+      if (i) s.append(document.createTextNode(' · '));
+      s.append(el('span', p.cls, p.text));
+    });
+    return s;
   }
 
   function renderList() {
@@ -1139,8 +1199,8 @@
     });
     var g2 = el('div', 'filter-group');
     g2.setAttribute('role', 'group');
-    g2.setAttribute('aria-label', '지출 또는 수입');
-    [['all', '전체'], ['expense', '지출'], ['income', '수입']].forEach(function (pair) {
+    g2.setAttribute('aria-label', '지출, 수입 또는 저축');
+    [['all', '전체'], ['expense', '지출'], ['income', '수입'], ['saving', '저축']].forEach(function (pair) {
       var b = el('button', 'chip filter-chip', pair[1]);
       b.type = 'button';
       b.dataset.filterType = pair[0];
@@ -1172,7 +1232,7 @@
         });
         card.append(el('div', 'empty-sub', hasUnapplied
           ? '고정비 탭에서 이번 달 고정비를 한 번에 반영할 수 있어요.'
-          : '아래 ＋ 기록하기로 첫 지출을 남겨 보세요.'));
+          : '아래 ＋ 기록하기로 첫 내역을 남겨 보세요.'));
       }
       node.append(card);
       return;
@@ -1189,14 +1249,13 @@
       var list = groups.get(date);
       var head = el('div', 'day-head');
       head.append(el('span', 'day-title', fmtDateKo(date)));
-      var exp = 0, inc = 0;
+      var exp = 0, inc = 0, sav = 0;
       list.forEach(function (t) {
-        if (t.type === 'income') inc += t.amount; else exp += t.amount;
+        if (t.type === 'income') inc += t.amount;
+        else if (t.type === 'saving') sav += t.amount;
+        else exp += t.amount;
       });
-      var totals = [];
-      if (exp > 0) totals.push('지출 ' + fmtWon(exp));
-      if (inc > 0) totals.push('수입 ' + fmtWon(inc));
-      head.append(el('span', 'day-total', totals.join(' · ')));
+      head.append(dayTotalNode(exp, inc, sav));
       node.append(head);
 
       var cardEl = el('div', 'list-card');
@@ -1215,8 +1274,10 @@
     var daily = new Map();
     txs.forEach(function (t) {
       var d = daily.get(t.date);
-      if (!d) { d = { exp: 0, inc: 0 }; daily.set(t.date, d); }
-      if (t.type === 'income') d.inc += t.amount; else d.exp += t.amount;
+      if (!d) { d = { exp: 0, inc: 0, sav: 0 }; daily.set(t.date, d); }
+      if (t.type === 'income') d.inc += t.amount;
+      else if (t.type === 'saving') d.sav += t.amount;
+      else d.exp += t.amount;
     });
 
     var firstDay = new Date(p.y, p.m - 1, 1).getDay();
@@ -1258,6 +1319,10 @@
           cell.append(el('span', 'cal-amt inc', '+' + compactWon(dayData.inc)));
           aria += ' 수입 ' + fmtWon(dayData.inc);
         }
+        if (dayData && dayData.sav > 0) {
+          cell.append(el('span', 'cal-amt sav', compactWon(dayData.sav)));
+          aria += ' 저축 ' + fmtWon(dayData.sav);
+        }
         cell.setAttribute('aria-label', aria);
         grid.append(cell);
       })(d);
@@ -1272,12 +1337,13 @@
       var head = el('div', 'day-head');
       head.append(el('span', 'day-title', fmtDateKo(sel)));
       var list = DATA.txs.filter(function (t) { return t.date === sel; });
-      var exp = 0, inc = 0;
-      list.forEach(function (t) { if (t.type === 'income') inc += t.amount; else exp += t.amount; });
-      var bits = [];
-      if (exp > 0) bits.push('지출 ' + fmtWon(exp));
-      if (inc > 0) bits.push('수입 ' + fmtWon(inc));
-      head.append(el('span', 'day-total', bits.join(' · ') || '내역 없음'));
+      var exp = 0, inc = 0, sav = 0;
+      list.forEach(function (t) {
+        if (t.type === 'income') inc += t.amount;
+        else if (t.type === 'saving') sav += t.amount;
+        else exp += t.amount;
+      });
+      head.append(dayTotalNode(exp, inc, sav));
       node.append(head);
 
       if (list.length) {
@@ -1305,9 +1371,22 @@
     var txs = monthTxs(state.month);
 
     var expense = 0, dong = 0, su = 0;
+    var saving = 0, savDong = 0, savSu = 0;
     var catTotals = new Map();
+    var savTotals = new Map();
     txs.forEach(function (t) {
       if (t.type === 'income') return;
+      if (t.type === 'saving') {
+        saving += t.amount;
+        if (t.who === 'su') savSu += t.amount; else savDong += t.amount;
+        var sc = findCat('saving', t.category);
+        var sname = sc ? sc.name : '기타';
+        var scolor = sc ? sc.color : FALLBACK_COLOR;
+        var scur = savTotals.get(sname);
+        if (scur) scur.amount += t.amount;
+        else savTotals.set(sname, { name: sname, color: scolor, amount: t.amount });
+        return;
+      }
       expense += t.amount;
       if (t.who === 'su') su += t.amount; else dong += t.amount;
       var c = findCat('expense', t.category);
@@ -1357,7 +1436,42 @@
     }
     node.append(bcard);
 
-    /* 2. category spending */
+    /* 2. saving status (독립 — 지출·예산과 무관) */
+    var scard = el('section', 'card stat-card');
+    var shead = el('div', 'card-head');
+    shead.append(el('h3', 'card-title', '저축 현황'),
+      el('span', 'card-right' + (saving > 0 ? ' saving-text' : ''), '총 ' + fmtWon(saving)));
+    scard.append(shead);
+    if (!saving) {
+      scard.append(el('p', 'card-empty', '이번 달 저축 내역이 없어 아직 통계가 없어요'));
+    } else {
+      var scats = Array.from(savTotals.values()).sort(function (a, b2) { return b2.amount - a.amount; });
+      var smax = scats[0].amount;
+      scats.forEach(function (c) {
+        var row = el('div', 'cat-row');
+        var top = el('div', 'cat-top');
+        var nameWrap = el('span', 'cat-name');
+        var dot = el('span', 'dot');
+        dot.style.background = c.color;
+        dot.setAttribute('aria-hidden', 'true');
+        nameWrap.append(dot, el('span', '', c.name));
+        top.append(nameWrap);
+        var right = el('span', 'cat-right');
+        right.append(el('b', 'cat-amount', fmtWon(c.amount)), el('span', 'cat-pct', Math.round(c.amount / saving * 100) + '%'));
+        top.append(right);
+        var tr = el('div', 'bar-track');
+        var fl = el('div', 'bar-fill');
+        fl.style.width = Math.max(2, c.amount / smax * 100) + '%';
+        fl.style.background = c.color;
+        tr.append(fl);
+        row.append(top, tr);
+        scard.append(row);
+      });
+      scard.append(el('div', 'stat-sub', '동현 ' + fmtWon(savDong) + ' · 수진 ' + fmtWon(savSu)));
+    }
+    node.append(scard);
+
+    /* 3. category spending */
     var ccard = el('section', 'card stat-card');
     var chead = el('div', 'card-head');
     chead.append(el('h3', 'card-title', '카테고리별 지출'), el('span', 'card-right', '총 ' + fmtWon(expense)));
@@ -1390,7 +1504,7 @@
     }
     node.append(ccard);
 
-    /* 3. who comparison */
+    /* 4. who comparison */
     var wcard = el('section', 'card stat-card');
     var whead = el('div', 'card-head');
     whead.append(el('h3', 'card-title', '동현 vs 수진'), el('span', 'card-right', '총 ' + fmtWon(expense)));
@@ -1429,28 +1543,58 @@
     node.replaceChildren();
     var month = state.month;
 
-    node.append(el('p', 'view-hint', '매달 같은 날 나가는 금액을 고정비로 등록해 두면 한 번에 반영할 수 있어요.'));
+    node.append(el('p', 'view-hint', '매달 같은 날 반복되는 지출·수입·저축을 등록해 두면 한 번에 반영할 수 있어요.'));
+
+    /* 이번 달 고정 항목 합계 (종류별) */
+    var totals = { expense: 0, income: 0, saving: 0 };
+    DATA.fixed.forEach(function (f) {
+      totals[normType(f.type)] += (f.amount || 0);
+    });
+    if (DATA.fixed.length) {
+      var sumCard = el('section', 'card fx-sum-card');
+      var sumHead = el('div', 'card-head');
+      sumHead.append(el('h3', 'card-title', '고정비 합계'), el('span', 'card-right', '매월'));
+      sumCard.append(sumHead);
+      ['expense', 'income', 'saving'].forEach(function (ft) {
+        if (!totals[ft]) return;
+        var r = el('div', 'fx-sum-row');
+        var lab = el('span', 'fx-sum-label');
+        var d = el('span', 'dot');
+        d.style.background = ft === 'income' ? 'var(--income)' : ft === 'saving' ? 'var(--saving)' : 'var(--quiet)';
+        d.setAttribute('aria-hidden', 'true');
+        lab.append(d, el('span', '', '고정 ' + TYPE_KO[ft]));
+        r.append(lab, el('span', 'fx-sum-val ' + ft, fmtWon(totals[ft])));
+        sumCard.append(r);
+      });
+      node.append(sumCard);
+    }
 
     if (!DATA.fixed.length) {
       var empty = el('div', 'empty-card');
       empty.append(el('div', 'empty-title', '아직 등록한 고정비가 없어요'));
-      empty.append(el('div', 'empty-sub', '월세, 통신비, 구독료처럼 매달 나가는 금액을 등록해 보세요.'));
+      empty.append(el('div', 'empty-sub', '월세, 통신비, 적금처럼 매달 반복되는 금액을 등록해 보세요.'));
       node.append(empty);
     } else {
       var card = el('div', 'list-card');
       DATA.fixed.forEach(function (f) {
+        var ft = normType(f.type);
         var isApplied = !!DATA.applied[f.id + '_' + month];
         var row = el('button', 'fx-row');
         row.type = 'button';
         row.dataset.fixedId = f.id;
         var dot = el('span', 'dot');
-        dot.style.background = catColor('expense', f.category);
+        dot.style.background = catColor(ft, f.category);
         dot.setAttribute('aria-hidden', 'true');
         var main = el('span', 'tx-main');
         main.append(el('span', 'tx-title', f.name));
-        main.append(el('span', 'tx-sub', '매월 ' + f.day + '일 · ' + f.category + ' · ' + whoLabel(f.who)));
+        var subBits = ['매월 ' + f.day + '일'];
+        if (ft !== 'expense') subBits.push(TYPE_KO[ft]);
+        subBits.push(f.category);
+        subBits.push(whoLabel(f.who));
+        main.append(el('span', 'tx-sub', subBits.join(' · ')));
         var right = el('span', 'fx-right');
-        right.append(el('span', 'fx-amt', fmtWon(f.amount)));
+        right.append(el('span', 'fx-amt' + (ft === 'expense' ? '' : ' ' + ft),
+          ft === 'income' ? '+' + fmtWon(f.amount) : fmtWon(f.amount)));
         var badge = el('span', 'fx-badge' + (isApplied ? ' done' : ''));
         if (isApplied) badge.append(glyph('check-circle', 13), el('span', '', '반영됨'));
         else badge.append(el('span', '', '미반영'));
@@ -1468,7 +1612,8 @@
     node.append(addBtn);
 
     var un = DATA.fixed.filter(function (f) { return !DATA.applied[f.id + '_' + month]; });
-    var unTotal = un.reduce(function (s, f) { return s + (f.amount || 0); }, 0);
+    var unTotals = { expense: 0, income: 0, saving: 0 };
+    un.forEach(function (f) { unTotals[normType(f.type)] += (f.amount || 0); });
 
     var apply = el('button', 'btn-primary', '이번 달 내역에 일괄 반영');
     apply.type = 'button';
@@ -1479,7 +1624,13 @@
     var note;
     if (!DATA.fixed.length) note = '등록된 고정비가 없어요';
     else if (!un.length) note = monthLabelKo(month) + '에 반영할 고정비가 없어요 (모두 반영됨)';
-    else note = monthLabelKo(month) + ' · 미반영 ' + un.length + '개 (' + fmtWon(unTotal) + ')';
+    else {
+      var noteParts = [];
+      ['expense', 'income', 'saving'].forEach(function (ft) {
+        if (unTotals[ft] > 0) noteParts.push(TYPE_KO[ft] + ' ' + fmtWon(unTotals[ft]));
+      });
+      note = monthLabelKo(month) + ' · 미반영 ' + un.length + '개 (' + noteParts.join(' · ') + ')';
+    }
     node.append(el('p', 'apply-note', note));
   }
 
@@ -1571,7 +1722,7 @@
     txEdit = tx || null;
     var lastWho = sGet('ui_last_who', 'dong');
     var who = tx ? tx.who : (lastWho === 'su' ? 'su' : 'dong');
-    var type = tx ? tx.type : 'expense';
+    var type = tx ? normType(tx.type) : 'expense';
     var date;
     if (tx) date = tx.date;
     else if (opts.date) date = opts.date;
@@ -1608,7 +1759,7 @@
   }
 
   function setTxType(type) {
-    if (type !== 'expense' && type !== 'income') return;
+    if (type !== 'expense' && type !== 'income' && type !== 'saving') return;
     if (txDraft.type === type) return;
     txDraft.type = type;
     var cats = catsFor(type);
@@ -1755,21 +1906,24 @@
 
   /* ================= fixed sheet ================= */
   var fixedEdit = null;
-  var fxDraft = { name: '', amount: 0, category: '식비', day: 1, who: 'dong' };
+  var fxDraft = { type: 'expense', name: '', amount: 0, category: '식비', day: 1, who: 'dong' };
 
   function openFixedSheet(f) {
     fixedEdit = f || null;
     var lastWho = sGet('ui_last_who', 'dong');
     if (f) {
+      var ftype = normType(f.type);
       fxDraft = {
+        type: ftype,
         name: f.name,
         amount: f.amount,
-        category: validCatName('expense', f.category),
+        category: validCatName(ftype, f.category),
         day: f.day || 1,
         who: f.who === 'su' ? 'su' : 'dong'
       };
     } else {
       fxDraft = {
+        type: 'expense',
         name: '',
         amount: 0,
         category: EXPENSE_CATS[0].name,
@@ -1782,10 +1936,13 @@
     $('fxAmount').value = fxDraft.amount ? fxDraft.amount.toLocaleString('ko-KR') : '';
     $('fxDay').value = String(fxDraft.day || 1);
     $('fxErr').hidden = true;
+    $('fxTypeSeg').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.type === fxDraft.type));
+    });
     $('fxWhoSeg').querySelectorAll('button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.who === fxDraft.who));
     });
-    buildCatGrid($('fxCats'), 'expense', fxDraft.category);
+    buildCatGrid($('fxCats'), fxDraft.type, fxDraft.category);
     $('fxDeleteBtn').hidden = !f;
     setFxConfirm(false);
     openOverlay('fixedOverlay');
@@ -1795,6 +1952,17 @@
     e.textContent = msg;
     e.hidden = false;
   }
+  function setFxType(type) {
+    if (type !== 'expense' && type !== 'income' && type !== 'saving') return;
+    if (fxDraft.type === type) return;
+    fxDraft.type = type;
+    if (!findCat(type, fxDraft.category)) fxDraft.category = catsFor(type)[0].name;
+    $('fxTypeSeg').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.type === type));
+    });
+    buildCatGrid($('fxCats'), type, fxDraft.category);
+    $('fxErr').hidden = true;
+  }
   function setFxWho(who) {
     if (who !== 'dong' && who !== 'su') return;
     fxDraft.who = who;
@@ -1803,7 +1971,7 @@
     });
   }
   function setFxCat(name) {
-    if (!findCat('expense', name)) return;
+    if (!findCat(fxDraft.type, name)) return;
     fxDraft.category = name;
     $('fxCats').querySelectorAll('.cat-chip').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.cat === name));
@@ -1836,9 +2004,10 @@
     var id = isEdit ? fixedEdit.id : genId();
     var rec = Object.assign({}, fixedEdit || {}, {
       id: id,
+      type: fxDraft.type,
       name: name,
       amount: amount,
-      category: validCatName('expense', fxDraft.category),
+      category: validCatName(fxDraft.type, fxDraft.category),
       day: day,
       who: fxDraft.who
     });
@@ -1846,6 +2015,7 @@
     sSet('ui_last_who', rec.who);
     closeOverlay('fixedOverlay');
     COL_FIXED.doc(id).set({
+      type: rec.type,
       name: rec.name,
       amount: rec.amount,
       category: rec.category,
@@ -1888,13 +2058,14 @@
       var day = Math.min(Math.max(1, parseInt(f.day, 10) || 1), dim);
       var date = month + '-' + pad2(day);
       var id = 'fx_' + f.id + '_' + month;
+      var ft = normType(f.type);
       if (!DATA.txIds[id]) {
         batch.set(COL_TX.doc(id), {
-          type: 'expense',
+          type: ft,
           who: f.who === 'su' ? 'su' : 'dong',
           date: date,
           amount: f.amount,
-          category: validCatName('expense', f.category),
+          category: validCatName(ft, f.category),
           memo: f.name,
           createdAt: nowTs,
           fixedId: f.id,
@@ -2040,6 +2211,10 @@
   $('budgetConfirmDelete').addEventListener('click', clearBudget);
 
   /* fixed sheet */
+  $('fxTypeSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-type]');
+    if (b) setFxType(b.dataset.type);
+  });
   $('fxWhoSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-who]');
     if (b) setFxWho(b.dataset.who);

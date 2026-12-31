@@ -1,5 +1,5 @@
 /* 우리집 가계부 — service worker */
-const CACHE = 'our-budget-v3';
+const CACHE = 'our-budget-v4';
 const PRECACHE = [
   './',
   './index.html',
