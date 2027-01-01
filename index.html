@@ -484,6 +484,70 @@
   .month-cell:active { transform: scale(.96); }
   .month-cell[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
 
+  /* ---------- app header ---------- */
+  .app-head {
+    max-width: 720px; margin: 0 auto;
+    padding: 12px 16px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .app-head-title {
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .app-head .icon-btn { background: transparent; color: var(--quiet); }
+  @media (min-width: 900px) {
+    .app-head { max-width: 1000px; padding-top: 22px; }
+  }
+
+  /* ---------- welcome (시작 화면) ---------- */
+  .welcome {
+    min-height: 100vh; min-height: 100dvh;
+    max-width: 460px; margin: 0 auto;
+    padding: calc(24px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  .welcome-hero {
+    background: #14181F linear-gradient(135deg, #1B2436 0%, #14181F 55%, #1E1B4B 100%);
+    color: #FFFFFF; border-radius: 24px; padding: 22px 20px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  }
+  .welcome-mark {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgb(255 255 255 / .14); color: #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; margin-bottom: 8px;
+  }
+  .welcome-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .welcome-sub { font-size: 13px; color: rgb(255 255 255 / .72); font-weight: 500; }
+  .welcome-card {
+    background: var(--card); border-radius: 20px; padding: 16px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .welcome-panel { display: flex; flex-direction: column; gap: 12px; }
+  .welcome-foot { font-size: 12px; color: var(--quiet); text-align: center; padding: 0 6px; }
+
+  /* ---------- settings sheet ---------- */
+  .share-box {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--fill); border-radius: 14px; padding: 12px;
+  }
+  .share-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .share-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .code-btn {
+    min-height: 40px; padding: 0 12px; border-radius: 10px;
+    background: var(--card); color: var(--text);
+    font-size: 14px; font-weight: 700; letter-spacing: .01em;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .code-btn:active { transform: scale(.97); }
+  .code-btn .glyph { width: 15px; height: 15px; opacity: .7; }
+  .share-link { font-size: 12px; color: var(--quiet); word-break: break-all; line-height: 1.45; }
+  .share-box .btn-soft-sm { background: var(--card); }
+  .sheet-actions .btn-block { flex: 1; }
+  .sheet-actions .btn-soft.btn-block { background: var(--fill); }
+  .two-col.single { grid-template-columns: 1fr; }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
@@ -499,9 +563,67 @@
   <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
   <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="glyph-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="glyph-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
 </svg>
 
-<div class="app">
+<!-- 시작 화면: 저장된 방이 없을 때만 표시 -->
+<div class="welcome" id="welcomeScreen" hidden>
+  <div class="welcome-hero">
+    <div class="welcome-mark" aria-hidden="true">₩</div>
+    <h1 class="welcome-title">가계부</h1>
+    <p class="welcome-sub">방 코드로 함께 쓰는 실시간 가계부</p>
+  </div>
+  <div class="welcome-card">
+    <div class="seg" id="welcomeModeSeg" role="tablist" aria-label="가계부 시작 방법">
+      <button type="button" role="tab" data-wmode="new" aria-pressed="true">새 가계부 만들기</button>
+      <button type="button" role="tab" data-wmode="join" aria-pressed="false">기존 방 들어가기</button>
+    </div>
+
+    <div class="welcome-panel" id="welcomeNew">
+      <label class="field">
+        <span class="field-label">가계부 이름 (선택)</span>
+        <input class="input" id="newTitle" type="text" maxlength="24" placeholder="우리집 가계부" autocomplete="off">
+      </label>
+      <div class="two-col">
+        <label class="field">
+          <span class="field-label">이름 1 (필수)</span>
+          <input class="input" id="newMember1" type="text" maxlength="12" placeholder="예: 나" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">이름 2 (선택)</span>
+          <input class="input" id="newMember2" type="text" maxlength="12" placeholder="예: 배우자" autocomplete="off">
+        </label>
+      </div>
+      <p class="field-hint">이름 2를 비워 두면 혼자 쓰는 1인 가계부가 돼요.</p>
+    </div>
+
+    <div class="welcome-panel" id="welcomeJoin" hidden>
+      <label class="field">
+        <span class="field-label">방 코드 또는 공유 링크</span>
+        <input class="input" id="joinInput" type="text" maxlength="300" placeholder="방 코드 또는 공유 링크를 붙여넣기" autocomplete="off">
+      </label>
+      <p class="field-hint">공유 링크를 받았거나 방 코드를 알고 있다면 여기에 붙여넣어 주세요.</p>
+    </div>
+
+    <p class="field-err" id="welcomeErr" hidden></p>
+
+    <div class="sheet-actions">
+      <button class="btn-primary" id="createRoomBtn" type="button">만들고 시작하기</button>
+      <button class="btn-primary" id="joinRoomBtn" type="button" hidden>들어가기</button>
+    </div>
+  </div>
+  <p class="welcome-foot">가계부 내용은 방마다 완전히 분리돼 저장돼요.</p>
+</div>
+
+<header class="app-head" id="appHead">
+  <h1 class="app-head-title" id="appTitle">우리집 가계부</h1>
+  <button class="icon-btn" id="settingsBtn" type="button" aria-label="가계부 설정">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+  </button>
+</header>
+
+<div class="app" id="app">
   <section class="hero" aria-label="월 요약">
     <div class="hero-top">
       <button class="hero-nav" id="prevMonth" type="button" aria-label="이전 달">
@@ -543,7 +665,7 @@
   </div>
 </div>
 
-<div class="fab-wrap">
+<div class="fab-wrap" id="fabWrap">
   <button class="fab" id="addFab" type="button">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
     <span>기록하기</span>
@@ -581,12 +703,12 @@
       <p class="field-err" id="txAmountErr" hidden>금액을 입력해 주세요</p>
     </div>
 
-    <div class="two-col">
-      <div class="field">
+    <div class="two-col" id="txTwoCol">
+      <div class="field" id="txWhoField">
         <span class="field-label">누가 썼나요</span>
         <div class="seg" id="txWhoSeg" role="group" aria-label="누가 썼는지">
-          <button type="button" data-who="dong" aria-pressed="true">동현</button>
-          <button type="button" data-who="su" aria-pressed="false">수진</button>
+          <button type="button" data-who="dong" aria-pressed="true">멤버 1</button>
+          <button type="button" data-who="su" aria-pressed="false">멤버 2</button>
         </div>
       </div>
       <label class="field">
@@ -693,7 +815,7 @@
         </div>
       </div>
     </div>
-    <div class="two-col">
+    <div class="two-col" id="fxTwoCol">
       <label class="field">
         <span class="field-label">결제일 (매월)</span>
         <div class="day-wrap">
@@ -701,11 +823,11 @@
           <span class="day-unit" aria-hidden="true">일</span>
         </div>
       </label>
-      <div class="field">
+      <div class="field" id="fxWhoField">
         <span class="field-label">누가 내나요</span>
         <div class="seg" id="fxWhoSeg" role="group" aria-label="누가 내는지">
-          <button type="button" data-who="dong" aria-pressed="true">동현</button>
-          <button type="button" data-who="su" aria-pressed="false">수진</button>
+          <button type="button" data-who="dong" aria-pressed="true">멤버 1</button>
+          <button type="button" data-who="su" aria-pressed="false">멤버 2</button>
         </div>
       </div>
     </div>
@@ -750,6 +872,55 @@
       </button>
     </div>
     <div class="month-grid" id="monthGrid"></div>
+  </div>
+</div>
+
+<!-- 가계부 설정 -->
+<div class="overlay" id="settingsOverlay" hidden>
+  <div class="scrim" data-close="settingsOverlay"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="settingsTitle">가계부 설정</h2>
+        <p class="sheet-sub">이름과 공유 설정을 바꿀 수 있어요</p>
+      </div>
+      <button class="icon-btn" type="button" data-close="settingsOverlay" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <label class="field">
+      <span class="field-label">가계부 이름</span>
+      <input class="input" id="setTitle" type="text" maxlength="24" placeholder="우리집 가계부" autocomplete="off">
+    </label>
+    <div class="two-col">
+      <label class="field">
+        <span class="field-label">이름 1</span>
+        <input class="input" id="setMember1" type="text" maxlength="12" placeholder="예: 나" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">이름 2 (선택)</span>
+        <input class="input" id="setMember2" type="text" maxlength="12" placeholder="비워 두면 1인" autocomplete="off">
+      </label>
+    </div>
+    <p class="field-hint">이름 2를 비워 두면 1인 가계부가 돼요.</p>
+    <p class="field-err" id="setErr" hidden></p>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="setSaveBtn" type="button">설정 저장</button>
+    </div>
+    <div class="share-box">
+      <div class="share-row">
+        <span class="share-label">방 코드</span>
+        <button type="button" class="code-btn" id="roomCodeBtn" aria-label="방 코드 복사">
+          <span id="roomCodeText"></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+        </button>
+      </div>
+      <div class="share-link" id="shareLinkText"></div>
+      <button type="button" class="btn-soft-sm" id="copyLinkBtn">공유 링크 복사</button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-soft btn-block" id="switchRoomBtn" type="button">다른 방 열기 / 새 방 만들기</button>
+    </div>
   </div>
 </div>
 
@@ -836,7 +1007,11 @@
     var p = dateParts(dateStr);
     return p.m + '월 ' + p.d + '일 (' + WEEK_KO[p.w] + ')';
   }
-  function whoLabel(who) { return who === 'su' ? '수진' : '동현'; }
+  /* 화면에 보여 줄 멤버 이름은 방 설정(ROOM.meta)에서 온다. 저장 슬롯(who)은 'dong' | 'su' 그대로 쓴다 */
+  function whoLabel(who) {
+    var m = ROOM.meta || defaultMeta();
+    return who === 'su' ? (m.member2 || m.member1) : m.member1;
+  }
   function normType(type) { return type === 'income' || type === 'saving' ? type : 'expense'; }
   function catsFor(type) {
     if (type === 'income') return INCOME_CATS;
@@ -867,13 +1042,16 @@
   function sSet(key, val) {
     try { sessionStorage.setItem(key, String(val)); } catch (e) {}
   }
-  /* 마지막으로 사용한 이름(동현/수진)은 기기·브라우저별로 오래 기억해야 하므로 localStorage에 둔다 */
-  var LAST_WHO_KEY = 'our-budget-last-who';
+  /* 마지막으로 사용한 이름은 기기·브라우저별로 오래 기억해야 하므로 localStorage에 두고,
+     방마다 키를 따로 둔다(our-budget-last-who-<roomId>) */
   function lGet(key, fb) {
     try { var v = localStorage.getItem(key); return v === null ? fb : v; } catch (e) { return fb; }
   }
   function lSet(key, val) {
     try { localStorage.setItem(key, String(val)); } catch (e) {}
+  }
+  function lDel(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -930,13 +1108,216 @@
   try {
     db.enablePersistence({ synchronizeTabs: true }).catch(function () {});
   } catch (e) {}
-  var HH = db.collection('households').doc('ydh-sujin');
-  var COL_TX = HH.collection('transactions');
-  var COL_FIXED = HH.collection('fixed_expenses');
-  var COL_BUDGETS = HH.collection('budgets');
-  var COL_APPLIED = HH.collection('fixed_applied');
+  /* ================= 멀티룸: 방 식별·설정 ================= */
+  var ROOM_RE = /^[a-z0-9][a-z0-9-]{2,39}$/i;
+  var ROOM_KEY = 'our-budget-room-id';
+  var META_PREFIX = 'our-budget-meta-';
+  var LAST_WHO_PREFIX = 'our-budget-last-who-';
+  var DEFAULT_TITLE = '우리집 가계부';
+  var DEFAULT_MEMBER1 = '멤버 1';
+  var DEFAULT_MEMBER2 = '멤버 2';
+
+  var ROOM = { id: '', meta: null, hasMeta: false };
+  var roomUnsubs = [];
+
+  var HH = null;
+  var COL_TX = null;
+  var COL_FIXED = null;
+  var COL_BUDGETS = null;
+  var COL_APPLIED = null;
 
   var DATA = { txs: [], fixed: [], budgets: {}, applied: {}, txIds: {} };
+
+  function defaultMeta() {
+    return { title: DEFAULT_TITLE, member1: DEFAULT_MEMBER1, member2: DEFAULT_MEMBER2, createdAt: 0, updatedAt: 0 };
+  }
+  function twoMember() { return !!(ROOM.meta && ROOM.meta.member2); }
+  function normRoomId(v) {
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    return ROOM_RE.test(s) ? s : '';
+  }
+  /* 방 코드 또는 공유 링크(?room=...)를 붙여넣어도 room 값만 뽑아낸다 */
+  function parseRoomInput(text) {
+    var s = String(text == null ? '' : text).trim();
+    if (!s) return '';
+    var m = s.match(/[?&]room=([^&#\s]+)/i);
+    if (m) {
+      var raw = m[1];
+      try { raw = decodeURIComponent(raw); } catch (e) {}
+      return normRoomId(raw);
+    }
+    return normRoomId(s);
+  }
+  function readUrlRoom() {
+    var m = (location.search || '').match(/[?&]room=([^&#]*)/);
+    if (!m) return '';
+    var raw = m[1];
+    try { raw = decodeURIComponent(raw.replace(/\+/g, ' ')); } catch (e) {}
+    return normRoomId(raw);
+  }
+  function randomRoomCode() {
+    var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    var out = '', i;
+    try {
+      var buf = new Uint8Array(10);
+      crypto.getRandomValues(buf);
+      for (i = 0; i < 10; i++) out += chars.charAt(buf[i] % chars.length);
+    } catch (e) {
+      out = '';
+      for (i = 0; i < 10; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return 'r-' + out;
+  }
+  function roomShareUrl(id) {
+    return location.origin + location.pathname + '?room=' + encodeURIComponent(id);
+  }
+  function syncRoomToUrl(id) {
+    try { history.replaceState(null, '', location.pathname + '?room=' + encodeURIComponent(id) + location.hash); } catch (e) {}
+  }
+  function clearRoomFromUrl() {
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  }
+  function lastWhoKey() { return LAST_WHO_PREFIX + ROOM.id; }
+
+  function cleanMeta(d) {
+    if (!d || typeof d !== 'object') return null;
+    if (!(('title' in d) || ('member1' in d) || ('member2' in d))) return null;
+    return {
+      title: (typeof d.title === 'string' && d.title.trim()) ? d.title.trim().slice(0, 24) : DEFAULT_TITLE,
+      member1: (typeof d.member1 === 'string' && d.member1.trim()) ? d.member1.trim().slice(0, 12) : DEFAULT_MEMBER1,
+      member2: (typeof d.member2 === 'string') ? d.member2.trim().slice(0, 12) : DEFAULT_MEMBER2,
+      createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0,
+      updatedAt: typeof d.updatedAt === 'number' ? d.updatedAt : 0
+    };
+  }
+  function cacheMeta(id, meta) {
+    try { lSet(META_PREFIX + id, JSON.stringify(meta)); } catch (e) {}
+  }
+  function readCachedMeta(id) {
+    var raw = lGet(META_PREFIX + id, '');
+    if (!raw) return null;
+    try { return cleanMeta(JSON.parse(raw)); } catch (e) { return null; }
+  }
+  /* 서버에서 읽은 설정은 로컬 캐시보다 최신(updatedAt)일 때만 반영한다 */
+  function considerMeta(raw) {
+    var m = cleanMeta(raw);
+    if (!m || !ROOM.id) return false;
+    if (ROOM.hasMeta && m.updatedAt <= ROOM.meta.updatedAt) return false;
+    ROOM.meta = m;
+    ROOM.hasMeta = true;
+    cacheMeta(ROOM.id, m);
+    applyMeta();
+    return true;
+  }
+  /* 방 설정 저장: households/{roomId} 문서에 merge 로 쓰고,
+     권한 등으로 막히면 households/{roomId}/meta/settings 문서로 폴백한다 */
+  function persistMeta(meta) {
+    if (!ROOM.id) return Promise.reject(new Error('no-room'));
+    var root = db.collection('households').doc(ROOM.id);
+    var payload = {
+      title: meta.title,
+      member1: meta.member1,
+      member2: meta.member2,
+      createdAt: meta.createdAt || Date.now(),
+      updatedAt: meta.updatedAt || Date.now()
+    };
+    return root.set(payload, { merge: true }).catch(function () {
+      return root.collection('meta').doc('settings').set(payload, { merge: true });
+    });
+  }
+  function applyMeta() {
+    var m = ROOM.meta || defaultMeta();
+    var two = !!m.member2;
+    document.title = m.title || DEFAULT_TITLE;
+    if ($('appTitle')) $('appTitle').textContent = m.title || DEFAULT_TITLE;
+    ['txWhoSeg', 'fxWhoSeg'].forEach(function (id) {
+      var seg = $(id);
+      if (!seg) return;
+      var btns = seg.querySelectorAll('button[data-who]');
+      for (var i = 0; i < btns.length; i++) {
+        var w = btns[i].dataset.who;
+        btns[i].textContent = w === 'su' ? (m.member2 || m.member1) : m.member1;
+        btns[i].hidden = (w === 'su' && !two);
+      }
+    });
+    if ($('txWhoField')) $('txWhoField').hidden = !two;
+    if ($('fxWhoField')) $('fxWhoField').hidden = !two;
+    if ($('txTwoCol')) $('txTwoCol').classList.toggle('single', !two);
+    if ($('fxTwoCol')) $('fxTwoCol').classList.toggle('single', !two);
+    if (!two && state.filterWho === 'su') {
+      state.filterWho = 'all';
+      sSet('ui_filter_who', 'all');
+    }
+    if (ROOM.id && !$('app').hidden) renderAll();
+  }
+
+  function detachRoom() {
+    for (var i = 0; i < roomUnsubs.length; i++) {
+      try { if (typeof roomUnsubs[i] === 'function') roomUnsubs[i](); } catch (e) {}
+    }
+    roomUnsubs = [];
+  }
+  function closeAllOverlays() {
+    var all = document.querySelectorAll('.overlay');
+    for (var i = 0; i < all.length; i++) all[i].hidden = true;
+    document.body.classList.remove('sheet-lock');
+  }
+  function showApp() {
+    $('welcomeScreen').hidden = true;
+    $('app').hidden = false;
+    $('fabWrap').hidden = false;
+  }
+  function showWelcome() {
+    $('welcomeScreen').hidden = false;
+    $('app').hidden = true;
+    $('fabWrap').hidden = true;
+    document.title = DEFAULT_TITLE;
+    resetWelcomeForm();
+  }
+
+  function enterRoom(id) {
+    detachRoom();
+    ROOM.id = id;
+    lSet(ROOM_KEY, id);
+    syncRoomToUrl(id);
+
+    var cached = readCachedMeta(id);
+    if (cached) { ROOM.meta = cached; ROOM.hasMeta = true; }
+    else { ROOM.meta = defaultMeta(); ROOM.hasMeta = false; }
+
+    DATA = { txs: [], fixed: [], budgets: {}, applied: {}, txIds: {} };
+    state.filterWho = 'all';
+    state.filterType = 'all';
+    sSet('ui_filter_who', 'all');
+    sSet('ui_filter_type', 'all');
+
+    HH = db.collection('households').doc(id);
+    COL_TX = HH.collection('transactions');
+    COL_FIXED = HH.collection('fixed_expenses');
+    COL_BUDGETS = HH.collection('budgets');
+    COL_APPLIED = HH.collection('fixed_applied');
+
+    closeAllOverlays();
+    showApp();
+    applyMeta();
+    attachRoomListeners();
+  }
+
+  function leaveRoom() {
+    detachRoom();
+    ROOM.id = '';
+    ROOM.meta = null;
+    ROOM.hasMeta = false;
+    lDel(ROOM_KEY);
+    clearRoomFromUrl();
+    DATA = { txs: [], fixed: [], budgets: {}, applied: {}, txIds: {} };
+    state.filterWho = 'all';
+    state.filterType = 'all';
+    sSet('ui_filter_who', 'all');
+    sSet('ui_filter_type', 'all');
+    closeAllOverlays();
+    showWelcome();
+  }
 
   function syncMessage(err) {
     var code = (err && err.code) ? String(err.code) : '';
@@ -963,69 +1344,102 @@
     renderAll();
   }
 
-  COL_TX.onSnapshot(function (snap) {
-    var txs = [], ids = {};
-    snap.forEach(function (doc) {
-      ids[doc.id] = true;
-      var d = doc.data() || {};
-      if (typeof d.date === 'string' && typeof d.amount === 'number') {
-        txs.push({
-          id: doc.id,
-          type: normType(d.type),
-          who: d.who === 'su' ? 'su' : 'dong',
-          date: d.date,
-          amount: d.amount,
-          category: d.category || '기타',
-          memo: d.memo || '',
-          createdAt: d.createdAt || 0,
-          fixedId: d.fixedId || '',
-          fixedMonth: d.fixedMonth || ''
-        });
-      }
-    });
-    DATA.txIds = ids;
-    DATA.txs = txs;
-    rerender();
-  }, function (err) { toast(syncMessage(err)); });
+  function onSnapErr(err) { toast(syncMessage(err)); }
 
-  COL_FIXED.onSnapshot(function (snap) {
-    var fixed = [];
-    snap.forEach(function (doc) {
-      var d = doc.data() || {};
-      if (d.name) {
-        fixed.push({
-          id: doc.id,
-          type: normType(d.type),
-          name: d.name,
-          amount: d.amount || 0,
-          category: d.category || '기타',
-          day: d.day || 1,
-          who: d.who === 'su' ? 'su' : 'dong',
-          createdAt: d.createdAt || 0
-        });
-      }
-    });
-    DATA.fixed = fixed;
-    rerender();
-  }, function (err) { toast(syncMessage(err)); });
+  function snapDocData(snap) {
+    if (!snap) return null;
+    var ex = snap.exists;
+    if (typeof ex === 'function') ex = ex.call(snap);
+    if (!ex) return null;
+    try { return snap.data(); } catch (e) { return null; }
+  }
 
-  COL_BUDGETS.onSnapshot(function (snap) {
-    var budgets = {};
-    snap.forEach(function (doc) {
-      var d = doc.data() || {};
-      var amt = parseInt(d.amount, 10);
-      if (!isNaN(amt) && amt > 0) budgets[doc.id] = amt;
-    });
-    DATA.budgets = budgets;
-    rerender();
-  }, function (err) { toast(syncMessage(err)); });
+  function attachRoomListeners() {
+    var rid = ROOM.id;
+    function alive() { return ROOM.id === rid; }
 
-  COL_APPLIED.onSnapshot(function (snap) {
-    var applied = {};
-    snap.forEach(function (doc) { applied[doc.id] = true; });
-    DATA.applied = applied;
-    rerender();
-  }, function (err) { toast(syncMessage(err)); });
+    roomUnsubs.push(COL_TX.onSnapshot(function (snap) {
+      if (!alive()) return;
+      var txs = [], ids = {};
+      snap.forEach(function (doc) {
+        ids[doc.id] = true;
+        var d = doc.data() || {};
+        if (typeof d.date === 'string' && typeof d.amount === 'number') {
+          txs.push({
+            id: doc.id,
+            type: normType(d.type),
+            who: d.who === 'su' ? 'su' : 'dong',
+            date: d.date,
+            amount: d.amount,
+            category: d.category || '기타',
+            memo: d.memo || '',
+            createdAt: d.createdAt || 0,
+            fixedId: d.fixedId || '',
+            fixedMonth: d.fixedMonth || ''
+          });
+        }
+      });
+      DATA.txIds = ids;
+      DATA.txs = txs;
+      rerender();
+    }, onSnapErr));
+
+    roomUnsubs.push(COL_FIXED.onSnapshot(function (snap) {
+      if (!alive()) return;
+      var fixed = [];
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        if (d.name) {
+          fixed.push({
+            id: doc.id,
+            type: normType(d.type),
+            name: d.name,
+            amount: d.amount || 0,
+            category: d.category || '기타',
+            day: d.day || 1,
+            who: d.who === 'su' ? 'su' : 'dong',
+            createdAt: d.createdAt || 0
+          });
+        }
+      });
+      DATA.fixed = fixed;
+      rerender();
+    }, onSnapErr));
+
+    roomUnsubs.push(COL_BUDGETS.onSnapshot(function (snap) {
+      if (!alive()) return;
+      var budgets = {};
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        var amt = parseInt(d.amount, 10);
+        if (!isNaN(amt) && amt > 0) budgets[doc.id] = amt;
+      });
+      DATA.budgets = budgets;
+      rerender();
+    }, onSnapErr));
+
+    roomUnsubs.push(COL_APPLIED.onSnapshot(function (snap) {
+      if (!alive()) return;
+      var applied = {};
+      snap.forEach(function (doc) { applied[doc.id] = true; });
+      DATA.applied = applied;
+      rerender();
+    }, onSnapErr));
+
+    /* 방 설정 읽기: households/{roomId} 문서 → 없으면 households/{roomId}/meta/settings 문서 */
+    try {
+      roomUnsubs.push(HH.onSnapshot(function (snap) {
+        if (!alive()) return;
+        var d = snapDocData(snap);
+        if (d) considerMeta(d);
+      }, function () {}));
+      roomUnsubs.push(HH.collection('meta').doc('settings').onSnapshot(function (snap) {
+        if (!alive()) return;
+        var d = snapDocData(snap);
+        if (d) considerMeta(d);
+      }, function () {}));
+    } catch (e) {}
+  }
 
   function monthTxs(month) {
     return DATA.txs.filter(function (t) { return t.date.indexOf(month + '-') === 0; });
@@ -1164,7 +1578,7 @@
     var bits = [];
     if (t.type === 'saving') bits.push('저축');
     if (t.memo) bits.push(t.memo);
-    bits.push(whoLabel(t.who));
+    if (twoMember()) bits.push(whoLabel(t.who));
     main.append(el('span', 'tx-sub', bits.join(' · ')));
     var amtCls = 'tx-amt';
     var amtText = '-' + fmtWon(t.amount);
@@ -1198,7 +1612,9 @@
     var g1 = el('div', 'filter-group');
     g1.setAttribute('role', 'group');
     g1.setAttribute('aria-label', '누가 썼는지');
-    [['all', '전체'], ['dong', '동현'], ['su', '수진']].forEach(function (pair) {
+    var whoOpts = [['all', '전체'], ['dong', whoLabel('dong')]];
+    if (twoMember()) whoOpts.push(['su', whoLabel('su')]);
+    whoOpts.forEach(function (pair) {
       var b = el('button', 'chip filter-chip', pair[1]);
       b.type = 'button';
       b.dataset.filterWho = pair[0];
@@ -1475,7 +1891,9 @@
         row.append(top, tr);
         scard.append(row);
       });
-      scard.append(el('div', 'stat-sub', '동현 ' + fmtWon(savDong) + ' · 수진 ' + fmtWon(savSu)));
+      if (twoMember()) {
+        scard.append(el('div', 'stat-sub', whoLabel('dong') + ' ' + fmtWon(savDong) + ' · ' + whoLabel('su') + ' ' + fmtWon(savSu)));
+      }
     }
     node.append(scard);
 
@@ -1512,37 +1930,39 @@
     }
     node.append(ccard);
 
-    /* 4. who comparison */
-    var wcard = el('section', 'card stat-card');
-    var whead = el('div', 'card-head');
-    whead.append(el('h3', 'card-title', '동현 vs 수진'), el('span', 'card-right', '총 ' + fmtWon(expense)));
-    wcard.append(whead);
-    if (!expense) {
-      wcard.append(el('p', 'card-empty', '지출 내역이 없어 비교할 수 없어요'));
-    } else {
-      [['동현', dong, 'var(--who-dong)'], ['수진', su, 'var(--who-su)']].forEach(function (w) {
-        var share = w[1] / expense * 100;
-        var row = el('div', 'who-row');
-        var top = el('div', 'cat-top');
-        var nameWrap = el('span', 'cat-name');
-        var dot = el('span', 'dot');
-        dot.style.background = w[2];
-        dot.setAttribute('aria-hidden', 'true');
-        nameWrap.append(dot, el('span', '', w[0]));
-        top.append(nameWrap);
-        var right = el('span', 'cat-right');
-        right.append(el('b', 'cat-amount', fmtWon(w[1])), el('span', 'cat-pct', Math.round(share) + '%'));
-        top.append(right);
-        var tr = el('div', 'bar-track');
-        var fl = el('div', 'bar-fill');
-        fl.style.width = Math.max(0, Math.min(100, share)) + '%';
-        fl.style.background = w[2];
-        tr.append(fl);
-        row.append(top, tr);
-        wcard.append(row);
-      });
+    /* 4. who comparison (2인 가계부에서만) */
+    if (twoMember()) {
+      var wcard = el('section', 'card stat-card');
+      var whead = el('div', 'card-head');
+      whead.append(el('h3', 'card-title', whoLabel('dong') + ' vs ' + whoLabel('su')), el('span', 'card-right', '총 ' + fmtWon(expense)));
+      wcard.append(whead);
+      if (!expense) {
+        wcard.append(el('p', 'card-empty', '지출 내역이 없어 비교할 수 없어요'));
+      } else {
+        [['dong', dong, 'var(--who-dong)'], ['su', su, 'var(--who-su)']].forEach(function (w) {
+          var share = w[1] / expense * 100;
+          var row = el('div', 'who-row');
+          var top = el('div', 'cat-top');
+          var nameWrap = el('span', 'cat-name');
+          var dot = el('span', 'dot');
+          dot.style.background = w[2];
+          dot.setAttribute('aria-hidden', 'true');
+          nameWrap.append(dot, el('span', '', whoLabel(w[0])));
+          top.append(nameWrap);
+          var right = el('span', 'cat-right');
+          right.append(el('b', 'cat-amount', fmtWon(w[1])), el('span', 'cat-pct', Math.round(share) + '%'));
+          top.append(right);
+          var tr = el('div', 'bar-track');
+          var fl = el('div', 'bar-fill');
+          fl.style.width = Math.max(0, Math.min(100, share)) + '%';
+          fl.style.background = w[2];
+          tr.append(fl);
+          row.append(top, tr);
+          wcard.append(row);
+        });
+      }
+      node.append(wcard);
     }
-    node.append(wcard);
   }
 
   /* ================= view: 고정비 ================= */
@@ -1598,7 +2018,7 @@
         var subBits = ['매월 ' + f.day + '일'];
         if (ft !== 'expense') subBits.push(TYPE_KO[ft]);
         subBits.push(f.category);
-        subBits.push(whoLabel(f.who));
+        if (twoMember()) subBits.push(whoLabel(f.who));
         main.append(el('span', 'tx-sub', subBits.join(' · ')));
         var right = el('span', 'fx-right');
         right.append(el('span', 'fx-amt' + (ft === 'expense' ? '' : ' ' + ft),
@@ -1728,8 +2148,10 @@
   function openTxSheet(tx, opts) {
     opts = opts || {};
     txEdit = tx || null;
-    var lastWho = lGet(LAST_WHO_KEY, 'dong');
+    var two = twoMember();
+    var lastWho = two ? lGet(lastWhoKey(), 'dong') : 'dong';
     var who = tx ? tx.who : (lastWho === 'su' ? 'su' : 'dong');
+    if (!two) who = 'dong';
     var type = tx ? normType(tx.type) : 'expense';
     var date;
     if (tx) date = tx.date;
@@ -1838,7 +2260,7 @@
       payload.fixedId = rec.fixedId;
       payload.fixedMonth = rec.fixedMonth || '';
     }
-    if (!isEdit) lSet(LAST_WHO_KEY, rec.who);
+    if (!isEdit) lSet(lastWhoKey(), rec.who);
     var m = rec.date.slice(0, 7);
     if (m !== state.month) setMonth(m);
     if (state.tab === 'cal' && rec.date.indexOf(state.month + '-') === 0) {
@@ -1918,7 +2340,8 @@
 
   function openFixedSheet(f) {
     fixedEdit = f || null;
-    var lastWho = lGet(LAST_WHO_KEY, 'dong');
+    var two = twoMember();
+    var lastWho = two ? lGet(lastWhoKey(), 'dong') : 'dong';
     if (f) {
       var ftype = normType(f.type);
       fxDraft = {
@@ -1927,7 +2350,7 @@
         amount: f.amount,
         category: validCatName(ftype, f.category),
         day: f.day || 1,
-        who: f.who === 'su' ? 'su' : 'dong'
+        who: (two && f.who === 'su') ? 'su' : 'dong'
       };
     } else {
       fxDraft = {
@@ -2020,7 +2443,7 @@
       who: fxDraft.who
     });
     rec.createdAt = rec.createdAt || Date.now();
-    if (!isEdit) lSet(LAST_WHO_KEY, rec.who);
+    if (!isEdit) lSet(lastWhoKey(), rec.who);
     closeOverlay('fixedOverlay');
     COL_FIXED.doc(id).set({
       type: rec.type,
@@ -2117,6 +2540,139 @@
     pickerYear = parseMonth(state.month).y;
     renderMonthSheet();
     openOverlay('monthOverlay');
+  }
+
+  /* ================= welcome screen ================= */
+  var welcomeMode = 'new';
+  function setWelcomeMode(mode) {
+    welcomeMode = (mode === 'join') ? 'join' : 'new';
+    var seg = $('welcomeModeSeg');
+    if (seg) {
+      seg.querySelectorAll('button[data-wmode]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.wmode === welcomeMode));
+      });
+    }
+    if (!$('welcomeNew')) return;
+    $('welcomeNew').hidden = welcomeMode !== 'new';
+    $('welcomeJoin').hidden = welcomeMode !== 'join';
+    $('createRoomBtn').hidden = welcomeMode !== 'new';
+    $('joinRoomBtn').hidden = welcomeMode !== 'join';
+    hideWelcomeErr();
+  }
+  function showWelcomeErr(msg) {
+    var e = $('welcomeErr');
+    if (!e) return;
+    e.textContent = msg;
+    e.hidden = false;
+  }
+  function hideWelcomeErr() { if ($('welcomeErr')) $('welcomeErr').hidden = true; }
+  function resetWelcomeForm() {
+    if (!$('welcomeNew')) return;
+    $('newTitle').value = '';
+    $('newMember1').value = '';
+    $('newMember2').value = '';
+    $('joinInput').value = '';
+    setWelcomeMode('new');
+  }
+
+  function createRoomFromForm() {
+    var title = ($('newTitle').value || '').trim().slice(0, 24) || DEFAULT_TITLE;
+    var m1 = ($('newMember1').value || '').trim().slice(0, 12);
+    var m2 = ($('newMember2').value || '').trim().slice(0, 12);
+    if (!m1) { showWelcomeErr('이름 1을 입력해 주세요'); $('newMember1').focus(); return; }
+    if (m2 && m2.toLowerCase() === m1.toLowerCase()) {
+      showWelcomeErr('이름 1과 이름 2를 서로 다르게 적어 주세요');
+      $('newMember2').focus();
+      return;
+    }
+    var id = randomRoomCode();
+    var guard = 0;
+    while (readCachedMeta(id) && guard++ < 5) id = randomRoomCode();
+    var now = Date.now();
+    var meta = { title: title, member1: m1, member2: m2, createdAt: now, updatedAt: now };
+    cacheMeta(id, meta);
+    enterRoom(id);
+    persistMeta(meta).catch(function () {
+      toast('이 기기에는 저장했지만 공유 서버에는 올리지 못했어요');
+    });
+  }
+
+  function joinRoomFromForm() {
+    var id = parseRoomInput($('joinInput').value);
+    if (!id) {
+      showWelcomeErr('방 코드나 공유 링크를 확인해 주세요');
+      $('joinInput').focus();
+      return;
+    }
+    enterRoom(id);
+  }
+
+  /* ================= settings sheet ================= */
+  function openSettings() {
+    if (!ROOM.id) return;
+    var m = ROOM.meta || defaultMeta();
+    $('setTitle').value = m.title;
+    $('setMember1').value = m.member1;
+    $('setMember2').value = m.member2;
+    $('setErr').hidden = true;
+    $('roomCodeText').textContent = ROOM.id;
+    $('shareLinkText').textContent = roomShareUrl(ROOM.id);
+    openOverlay('settingsOverlay');
+  }
+  function setSettingsErr(msg) {
+    var e = $('setErr');
+    e.textContent = msg;
+    e.hidden = false;
+  }
+  function saveSettings() {
+    if (!ROOM.id) return;
+    var title = ($('setTitle').value || '').trim().slice(0, 24) || DEFAULT_TITLE;
+    var m1 = ($('setMember1').value || '').trim().slice(0, 12);
+    var m2 = ($('setMember2').value || '').trim().slice(0, 12);
+    if (!m1) { setSettingsErr('이름 1을 입력해 주세요'); $('setMember1').focus(); return; }
+    if (m2 && m2.toLowerCase() === m1.toLowerCase()) {
+      setSettingsErr('이름 1과 이름 2를 서로 다르게 적어 주세요');
+      $('setMember2').focus();
+      return;
+    }
+    var now = Date.now();
+    ROOM.meta = {
+      title: title,
+      member1: m1,
+      member2: m2,
+      createdAt: (ROOM.meta && ROOM.meta.createdAt) || now,
+      updatedAt: now
+    };
+    ROOM.hasMeta = true;
+    cacheMeta(ROOM.id, ROOM.meta);
+    applyMeta();
+    closeOverlay('settingsOverlay');
+    toast('설정을 저장했어요');
+    var saved = ROOM.meta;
+    persistMeta(saved).catch(function () {
+      toast('이 기기에는 저장했지만 공유 서버에는 올리지 못했어요');
+    });
+  }
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try { ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : '복사하지 못했어요. 길게 눌러 복사해 주세요');
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
   }
 
   /* ================= events ================= */
@@ -2259,6 +2815,38 @@
     renderAll();
   });
 
+  /* header: settings button */
+  $('settingsBtn').addEventListener('click', openSettings);
+  $('setSaveBtn').addEventListener('click', saveSettings);
+  $('copyLinkBtn').addEventListener('click', function () {
+    copyText(roomShareUrl(ROOM.id), '공유 링크를 복사했어요');
+  });
+  $('roomCodeBtn').addEventListener('click', function () {
+    copyText(ROOM.id, '방 코드를 복사했어요');
+  });
+  $('switchRoomBtn').addEventListener('click', leaveRoom);
+  ['setTitle', 'setMember1', 'setMember2'].forEach(function (id) {
+    $(id).addEventListener('input', function () { $('setErr').hidden = true; });
+  });
+  ['setTitle', 'setMember1', 'setMember2'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') saveSettings(); });
+  });
+
+  /* welcome screen */
+  $('welcomeModeSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-wmode]');
+    if (b) setWelcomeMode(b.dataset.wmode);
+  });
+  $('createRoomBtn').addEventListener('click', createRoomFromForm);
+  $('joinRoomBtn').addEventListener('click', joinRoomFromForm);
+  ['newTitle', 'newMember1', 'newMember2', 'joinInput'].forEach(function (id) {
+    $(id).addEventListener('input', hideWelcomeErr);
+  });
+  ['newTitle', 'newMember1', 'newMember2'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') createRoomFromForm(); });
+  });
+  $('joinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') joinRoomFromForm(); });
+
   /* horizontal swipe on the main view to switch months (left = next, right = prev) */
   (function setupMonthSwipe() {
     var appEl = document.querySelector('.app');
@@ -2360,7 +2948,15 @@
   });
 
   /* ================= init ================= */
-  renderAll();
+  function boot() {
+    var urlRoom = readUrlRoom();
+    if (urlRoom) { enterRoom(urlRoom); return; }
+    var stored = normRoomId(lGet(ROOM_KEY, ''));
+    if (stored) { enterRoom(stored); return; }
+    showWelcome();
+  }
+  setWelcomeMode('new');
+  boot();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
